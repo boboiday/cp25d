@@ -200,7 +200,7 @@ def ball(name, radius, loc, material, scale=(1, 1, 1), layer=None):
         o.data.materials.append(material)
     return put(o, layer) if layer else o
 
-def sky(top=(0.25, 0.55, 0.95), horizon=(0.85, 0.93, 1.0), strength=0.55):
+def sky(top=(0.10, 0.38, 0.90), horizon=(0.62, 0.82, 1.0), strength=0.9):
     w = bpy.data.worlds['World']
     w.use_nodes = True
     nt = w.node_tree
@@ -213,8 +213,12 @@ def sky(top=(0.25, 0.55, 0.95), horizon=(0.85, 0.93, 1.0), strength=0.55):
     ramp.color_ramp.elements[1].color = (*top, 1)
     coord = nt.nodes.new('ShaderNodeTexCoord')
     sep = nt.nodes.new('ShaderNodeSeparateXYZ')
+    mr = nt.nodes.new('ShaderNodeMapRange')
+    mr.inputs['From Min'].default_value = -0.05
+    mr.inputs['From Max'].default_value = 0.55
     nt.links.new(coord.outputs['Normal'], sep.inputs['Vector'])
-    nt.links.new(sep.outputs['Z'], ramp.inputs['Fac'])
+    nt.links.new(sep.outputs['Z'], mr.inputs['Value'])
+    nt.links.new(mr.outputs['Result'], ramp.inputs['Fac'])
     nt.links.new(ramp.outputs['Color'], bg.inputs['Color'])
     nt.links.new(bg.outputs['Background'], out.inputs['Surface'])
 
@@ -251,8 +255,8 @@ def field_set():
     box('fence_rail1', (6.2, 0.07, 0.11), (0, 1.9, 0.82), wood2, layer='middle')
     box('fence_rail2', (6.2, 0.07, 0.11), (0, 1.9, 0.42), wood2, layer='middle')
     # near fence post, close to lens (DOF blur subject)
-    box('fence_post_near', (0.20, 0.20, 1.9), (-0.66, -3.6, 0.95), wood)
-    box('fence_rail_near', (1.5, 0.09, 0.14), (-1.35, -3.6, 1.35), wood2)
+    box('fence_post_near', (0.20, 0.20, 1.9), (-0.82, -3.6, 0.95), wood)
+    box('fence_rail_near', (1.5, 0.09, 0.14), (-1.50, -3.6, 1.35), wood2)
     # far hills, trees, clouds
     ball('hill_l', 4.5, (-4.6, 11, -1.6), hill, scale=(1.3, 0.7, 0.75), layer='far')
     ball('hill_r', 5.2, (4.8, 12, -1.9), hill, scale=(1.25, 0.7, 0.8), layer='far')

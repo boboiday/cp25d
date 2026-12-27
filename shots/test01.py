@@ -33,7 +33,7 @@ for f, deg in ((1, 9), (75, 14), (150, 9)):
 
 c.camera_slide(start=(-0.65, -6.6, 1.55), end=(0.65, -6.6, 1.55),
                target=(0, 0, 1.05), frames=FRAMES, lens=34,
-               fstop=1.6, focus_dist=6.6)
+               fstop=1.3, focus_dist=6.6)
 
 root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(root, 'shots', 'test01.blend'))
